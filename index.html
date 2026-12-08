@@ -7,202 +7,20 @@
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-/*
-VOICE: tender, warm, sure-footed; a doula and mama talking to a tired mama.
-IDEA: a hand-drawn recovery map: the road from the hospital bed to home and beyond.
-PICTURE: hero scene of sage hills with a dotted route and pins from Birth to Home to Week 6.
-COLOUR and TYPE: MAPS brand: dusty rose lead, sage support, charcoal ink on cream; Cormorant Garamond + Poppins.
-LAYOUT: full-width bands; hero picture first on phones; cards in wrapping grids; booking form in one calm column.
-*/
-:root{color-scheme:light dark;
---bg:light-dark(#F5F0E8,#1f1d1c);--panel:light-dark(#fffdf9,#2a2726);--ink:light-dark(#2B2928,#f3ece3);--soft:light-dark(#6b6461,#bdb3ab);
---rose:#DCA1A1;--rose-d:light-dark(#b9706f,#e7b4b3);--rose-bg:light-dark(#f4dcdb,#3a2c2c);
---sage:#799A95;--sage-d:light-dark(#55736e,#a3c0bb);--sage-bg:light-dark(#dde7e4,#263230);
---line:light-dark(#e6ddd0,#3b3634)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Poppins',system-ui,sans-serif;font-weight:300;overflow-x:clip}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
-h1{font-size:clamp(38px,5.4vw,58px)}h2{font-size:clamp(32px,4vw,46px)}h3{font-size:24px}
-p{margin:0}a{color:inherit}
-.band{padding:clamp(48px,6vw,96px) max(5vw,18px)}
-.wrap{max-width:1180px;margin:0 auto}
-.lede{font-size:17px;color:var(--soft);max-width:62ch;margin-top:14px}
-.kicker{font-size:14px;font-weight:500;color:var(--rose-d);margin-bottom:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font:500 15px 'Poppins',sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.nav a:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
-.btn.primary{background:var(--rose-d);color:#fff}
-.btn.ghost{border-color:var(--sage-d);color:var(--sage-d)}
-
-/* nav */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{max-width:1180px;margin:0 auto;padding:10px max(5vw,18px);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;text-decoration:none;margin-right:auto;line-height:1}
-.brand small{display:block;font:400 11px 'Poppins',sans-serif;color:var(--soft);margin-top:2px}
-.nav nav{display:flex;gap:4px;flex-wrap:wrap}
-.nav nav a{text-decoration:none;font-size:14px;padding:10px 10px;border-radius:8px;color:var(--soft)}
-.nav nav a:hover{color:var(--ink);background:var(--rose-bg)}
-.nav .btn{min-height:44px;padding:0 20px;font-size:14px}
-
-
-[data-view]{display:none}[data-view].on{display:block}
-.nav nav.inline a.active{color:var(--ink);background:var(--rose-bg);font-weight:500}
-.menubtn{display:none;width:48px;height:48px;border:0;border-radius:12px;background:transparent;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
-.menubtn span{display:block;width:24px;height:2px;border-radius:2px;background:var(--ink)}
-.menubtn:focus-visible,.close:focus-visible,.menu nav a:focus-visible,.tile:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
-.menu{position:fixed;inset:0;z-index:50;background:linear-gradient(170deg,var(--bg),var(--rose-bg));padding:max(18px,env(safe-area-inset-top)) max(6vw,22px) 28px;display:flex;flex-direction:column;overflow-y:auto;animation:fade .25s ease}
-.menu[hidden]{display:none}
-@keyframes fade{from{opacity:0;transform:translateY(-8px)}}
-.menutop{display:flex;align-items:center;justify-content:space-between}
-.menutop .brand{margin:0}
-.close{width:48px;height:48px;border:0;background:transparent;font-size:40px;line-height:1;font-weight:200;color:var(--ink);cursor:pointer}
-.menu nav{display:flex;flex-direction:column;margin:34px 0 28px}
-.menu nav a{font-size:22px;text-decoration:none;padding:12px 0;color:var(--ink);border-bottom:1px solid var(--line)}
-.menu nav a.active{color:var(--rose-d);font-weight:500}
-.menucard{margin-top:auto;background:var(--rose-d);color:#fff;border-radius:22px;padding:22px;display:grid;gap:6px}
-.menucard b{font:600 24px/1.1 'Cormorant Garamond',serif}
-.menucard span{font-size:14px;opacity:.9}
-.menucard .btn{margin-top:10px;background:#fff;color:#8f4f4e;justify-self:start}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
-.tile{display:grid;gap:4px;padding:22px;border-radius:20px;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:transform .2s,border-color .2s}
-.tile:hover{transform:translateY(-3px);border-color:var(--rose)}
-.tile b{font:600 23px/1.15 'Cormorant Garamond',serif}
-.tile span{font-size:14px;color:var(--soft)}
-.tile b::after{content:' →';color:var(--rose-d)}
-@media(max-width:900px){.nav nav.inline{display:none}.menubtn{display:flex}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.nav .cta{display:none}.tiles{grid-template-columns:1fr}}
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p.lede{font-size:18px}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.trust{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--soft)}
-.trust span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sage);margin-right:8px;vertical-align:1px}
-.herophoto{margin:0;position:relative;justify-self:center;width:100%;max-width:500px}
-.herophoto::before{content:'';position:absolute;inset:6% -4% -2% 8%;border-radius:50%;background:var(--rose-bg);z-index:-1}
-.herophoto img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(60,40,35,.25))}
-.herophoto figcaption{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);background:var(--panel);border-radius:999px;padding:10px 22px;text-align:center;box-shadow:0 10px 24px -12px rgba(0,0,0,.35);white-space:nowrap}
-.herophoto b{display:block;font:600 19px/1.2 'Cormorant Garamond',serif}
-.herophoto span{font-size:12.5px;color:var(--soft)}
-.mapfig{position:relative;aspect-ratio:6/5;border-radius:28px;overflow:hidden;background:var(--rose-bg);box-shadow:0 30px 60px -30px rgba(80,50,45,.35)}
-.mapfig svg{position:absolute;inset:0;width:100%;height:100%}
-.route{stroke-dasharray:2 14;animation:walk 6s linear infinite}
-@keyframes walk{to{stroke-dashoffset:-160}}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.herophoto{order:-1;max-width:330px}.herophoto b{font-size:17px}}
-
-/* journey */
-.journey{background:var(--panel);border-block:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;position:relative}
-.step{padding:22px 20px 24px;border-radius:20px;background:var(--bg)}
-.step .pin{width:38px;height:38px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--rose);display:grid;place-items:center;margin-bottom:16px}
-.step .pin b{transform:rotate(45deg);color:#fff;font-weight:600;font-size:14px}
-.step:nth-child(even) .pin{background:var(--sage)}
-.step h3{font-size:22px;margin-bottom:6px}.step p{font-size:15px;color:var(--soft)}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.steps{grid-template-columns:1fr}}
-
-/* services */
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
-.card .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--rose-bg)}
-.card:nth-child(2) .ico,.card:nth-child(3) .ico{background:var(--sage-bg)}
-.card ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
-.card li{padding-left:22px;position:relative}
-.card li::before{content:'';position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;border:2px solid var(--sage)}
-.card .more{margin-top:auto;padding-top:8px;font-weight:500;font-size:15px;color:var(--rose-d);text-decoration:none}
-@media(max-width:720px){.cards{grid-template-columns:1fr}}
-
-/* about */
-.about{background:var(--sage-bg)}
-.about .wrap{max-width:820px;display:grid;grid-template-columns:1fr;gap:clamp(24px,5vw,64px);align-items:center}
-.portrait{margin:0;aspect-ratio:1;max-width:460px;width:100%;justify-self:center;filter:drop-shadow(0 24px 40px rgba(60,40,35,.25))}
-.portrait img{width:100%;height:100%;display:block}
-.about blockquote{margin:24px 0 0;padding:0 0 0 20px;border-left:3px solid var(--rose);font:italic 500 24px/1.4 'Cormorant Garamond',serif}
-.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.creds span{background:var(--panel);border-radius:999px;padding:8px 14px;font-size:14px}
-@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.portrait{max-width:320px}}
-
-/* shop */
-.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:36px}
-.prod{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.prod .cover{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:18px;font:600 23px/1.1 'Cormorant Garamond',serif;color:#2B2928}
-.prod .body{padding:16px 18px 20px;font-size:14px;color:var(--soft);flex:1}
-.shopnote{margin-top:24px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-
-.ebook{background:var(--panel);border-block:1px solid var(--line)}
-.ebook .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:center}
-.ebook figure{margin:0;justify-self:center;max-width:360px;width:100%;transform:rotate(-2deg)}
-.ebook figure img{display:block;width:100%;height:auto;border-radius:6px 14px 14px 6px;box-shadow:-10px 0 0 -4px #c9bfb3,0 30px 50px -20px rgba(40,25,20,.5)}
-.inside{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;font-size:15px}
-.inside li{padding-left:24px;position:relative}
-.inside li::before{content:'';position:absolute;left:2px;top:.5em;width:12px;height:12px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--rose)}
-.buyrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:28px}
-.buyrow small{color:var(--soft);font-size:13px}
-@media(max-width:760px){.ebook .wrap{grid-template-columns:1fr}.ebook figure{max-width:250px}.inside{grid-template-columns:1fr}}
-/* ghana */
-.ghana{background:var(--panel);border-block:1px solid var(--line)}
-.ghana .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
-.ghana ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
-.ghana li{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:15px}
-.ghana li b{display:block;font-weight:500;color:var(--ink)}
-.ghana li span{color:var(--soft)}
-.ghana li i{width:28px;height:28px;border-radius:50%;background:var(--rose-bg);display:grid;place-items:center;font-style:normal;color:var(--rose-d);font-weight:600;font-size:13px}
-.bridge{aspect-ratio:1;border-radius:28px;background:var(--sage-bg);position:relative;overflow:hidden}
-.bridge svg{position:absolute;inset:0;width:100%;height:100%}
-@media(max-width:760px){.ghana .wrap{grid-template-columns:1fr}.bridge{max-width:380px}}
-
-/* faq */
-.faq{max-width:820px;margin:32px auto 0;display:grid;gap:12px}
-details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0 20px}
-summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font-weight:500;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';position:absolute;right:0;top:12px;font-size:24px;color:var(--rose-d);font-weight:300}
-details[open] summary::after{content:'–'}
-details p{padding-bottom:18px;color:var(--soft);font-size:15px}
-
-/* book */
-.book{background:var(--rose-bg)}
-.book .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
-form{background:var(--panel);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
-label{display:grid;gap:6px;font-size:14px;font-weight:500}
-input,select,textarea{font:16px 'Poppins',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
-textarea{min-height:110px;resize:vertical}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:400;cursor:pointer}
-.chips input{width:18px;height:18px;min-height:0;accent-color:var(--rose-d)}
-.done{display:none;background:var(--panel);border-radius:24px;padding:28px}
-.done.show{display:block}
-.done pre{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:14px;font:14px/1.6 'Poppins',sans-serif;margin:14px 0}
-.contactline{margin-top:22px;display:grid;gap:8px;font-size:15px}
-@media(max-width:760px){.book .wrap{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
-
-.btn.wa{background:#1f8f4e;color:#fff;gap:8px}
-.wafloat{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border-radius:999px;background:#1f8f4e;color:#fff;text-decoration:none;font:500 15px 'Poppins',sans-serif;box-shadow:0 12px 28px -10px rgba(0,0,0,.45)}
-.wafloat:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
-@media(max-width:520px){.wafloat span{display:none}.wafloat{padding:0 15px}}
-footer{background:#2B2928;color:#efe6dc;padding:48px max(5vw,18px) 32px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}
-footer .brand{color:#fff}footer .brand small{color:#bdb3ab}
-footer p,footer a{font-size:14px;color:#cfc5bb}
-.fine{max-width:1180px;margin:32px auto 0;font-size:12.5px;color:#9e948c;border-top:1px solid #45403d;padding-top:18px}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
 <header><div class="nav">
   <a class="brand" href="#home">MAPS<small>Wellness Concierge</small></a>
-  <nav aria-label="Main" class="inline"><a href="#home" data-tab="home">Home</a><a href="#services" data-tab="services">Services</a><a href="#ebook" data-tab="ebook">Ebook</a><a href="#shop" data-tab="shop">Shop</a><a href="#ghana" data-tab="ghana">Ghana</a><a href="#about" data-tab="about">About</a><a href="#contact" data-tab="contact">Contact</a></nav>
+  <nav aria-label="Main" class="inline"><a href="#home" data-tab="home">Home</a><a href="#services" data-tab="services">Services</a><a href="#ebook" data-tab="ebook">Ebook</a><a href="#shop" data-tab="shop">Shop</a><a href="#blog" data-tab="blog">Blog</a><a href="#resources" data-tab="resources">Resources</a><a href="#ghana" data-tab="ghana">Ghana</a><a href="#about" data-tab="about">About</a><a href="#contact" data-tab="contact">Contact</a></nav>
   <a class="btn primary cta" href="#contact">Book a call</a>
   <button class="menubtn" id="menubtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="menutop"><a class="brand" href="#home">MAPS<small>Wellness Concierge</small></a><button class="close" id="menuclose" aria-label="Close menu">×</button></div>
-  <nav aria-label="Menu"><a href="#home" data-tab="home">Home</a><a href="#services" data-tab="services">Services</a><a href="#ebook" data-tab="ebook">Ebook</a><a href="#shop" data-tab="shop">Shop</a><a href="#ghana" data-tab="ghana">Ghana</a><a href="#about" data-tab="about">About</a><a href="#contact" data-tab="contact">Contact</a></nav>
+  <nav aria-label="Menu"><a href="#home" data-tab="home">Home</a><a href="#services" data-tab="services">Services</a><a href="#ebook" data-tab="ebook">Ebook</a><a href="#shop" data-tab="shop">Shop</a><a href="#blog" data-tab="blog">Blog</a><a href="#resources" data-tab="resources">Resources</a><a href="#ghana" data-tab="ghana">Ghana</a><a href="#about" data-tab="about">About</a><a href="#contact" data-tab="contact">Contact</a></nav>
   <div class="menucard">
     <b>Book your free consult</b>
     <span>Message Akua directly on WhatsApp</span>
@@ -240,6 +58,8 @@ footer p,footer a{font-size:14px;color:#cfc5bb}
     <a class="tile" href="#services"><b>Services</b><span>Doula, newborn and overnight care</span></a>
     <a class="tile" href="#ebook"><b>The ebook</b><span>The C-Section Recovery Roadmap</span></a>
     <a class="tile" href="#shop"><b>Shop</b><span>Guides, planners and journals</span></a>
+    <a class="tile" href="#blog"><b>The blog</b><span>Real C-section stories, honestly told</span></a>
+    <a class="tile" href="#resources"><b>My favourites</b><span>Postpartum products I actually used</span></a>
     <a class="tile" href="#ghana"><b>MAPS Ghana</b><span>Wellness &amp; advocacy abroad</span></a>
     <a class="tile" href="#about"><b>About Akua</b><span>The story behind MAPS</span></a>
     <a class="tile" href="#contact"><b>Contact</b><span>Book a free consult on WhatsApp</span></a>
@@ -254,15 +74,39 @@ footer p,footer a{font-size:14px;color:#cfc5bb}
 </div></section>
 
 <section class="band about" data-view="about"><div class="wrap">
-  
+  <figure class="portrait"><img src="img/about-me-image.webp" alt="Maame Akua Poku Sarpong, founder of MAPS Wellness Concierge" width="793" height="963" loading="lazy"></figure>
   <div>
-    <div class="kicker">Meet your doula</div>
-    <h2>Hi, I'm Akua.</h2>
-    <p class="lede">I'm a postpartum doula, a newborn &amp; infant care specialist and a mother of five. I navigated C-section recovery and the postpartum weeks largely on my own. MAPS exists so you don't have to.</p>
-    <p class="lede">I bring real-life experience, practical hands and a calm presence to your home, and I speak up for you when you need an advocate.</p>
-    <blockquote>"You are not broken. You are healing, and you are stronger than you know."</blockquote>
-    <div class="creds"><span>BSN</span><span>CPD</span><span>NICS</span><span>Postpartum doula</span><span>Newborn &amp; infant care specialist</span></div>
+    <div class="kicker">Founded with purpose</div>
+    <h2>I didn't build this from a boardroom. I built it from a hospital bed. Again. And again. And again.</h2>
+    <div class="story">
+      <p>My first C-section was an emergency. I came home carrying a beautiful baby and a shame I did not fully understand yet. The question "was it a natural birth?" followed me everywhere. And for a long time I let it.</p>
+      <p>My second came just one year later. Two babies under one. No village. No postpartum support. I healed just enough to function, and told myself that was enough. It was not.</p>
+      <p>By my third I had found my voice. I did my research. I advocated for myself. I chose what was right for my body and my baby, and I stopped apologising for it.</p>
+      <p>My fourth brought postpartum depression. Not because I did not love my baby, but because I was drowning in silence and nobody around me could see it.</p>
+      <p>My fifth was my most complex. High-risk complications: placenta accreta, placenta previa, polyhydramnios. I changed hospitals the day before my baby arrived. I walked into that operating theatre holding onto faith and everything I had learned across four previous surgeries. God carried me through, and I came out the other side with a testimony and a mission.</p>
+    </div>
+    <blockquote>"No mother should feel unprepared for one of the most important moments of her life."<cite>Maame Akua Poku Sarpong, Founder</cite></blockquote>
   </div>
+</div></section>
+
+<section class="band" data-view="about"><div class="wrap">
+  <div class="mission">
+    <div>
+      <div class="kicker">Our mission</div>
+      <h2>Prepared mamas heal better</h2>
+      <p class="lede">We create thoughtful resources, guides and in-home support to help mothers prepare for C-sections, postpartum recovery, and the emotional journey of motherhood.</p>
+    </div>
+    <div>
+      <div class="kicker">Why I built this</div>
+      <p class="lede" style="margin-top:0">Across five pregnancies I searched for postpartum support that was honest, real and built specifically for C-section mamas. Support that understood the surgery, the shame, the loneliness and the recovery nobody talks about. MAPS is that support.</p>
+    </div>
+  </div>
+  <div class="cards three">
+    <article class="card"><h3>Digital guides</h3><p style="color:var(--soft);font-size:15px">Guides for C-section healing, prenatal wellness and fourth-trimester support.</p><a class="more" href="#shop">Visit the shop →</a></article>
+    <article class="card"><h3>Practical resources</h3><p style="color:var(--soft);font-size:15px">The C-Section Recovery Roadmap walks you through every stage of healing, honestly and without judgment.</p><a class="more" href="#ebook">See the ebook →</a></article>
+    <article class="card"><h3>Community support</h3><p style="color:var(--soft);font-size:15px">Workshops, free community baby showers and the MAPS Postpartum Support Companion Programme, coming soon. No mama should navigate the first 12 weeks alone.</p><a class="more" href="#contact">Get in touch →</a></article>
+  </div>
+  <div class="creds" style="justify-content:center;margin-top:32px"><span>BSN</span><span>CPD</span><span>NICS</span><span>Postpartum doula</span><span>Newborn &amp; infant care specialist</span><span>Mama of five</span></div>
 </div></section>
 
 <section class="band ebook" data-view="ebook"><div class="wrap">
@@ -287,6 +131,21 @@ footer p,footer a{font-size:14px;color:#cfc5bb}
   <p class="lede">Printable and digital tools written from the hospital bed and the nursery, not a textbook.</p>
   <div class="shopgrid" id="shopgrid"></div>
   <div class="shopnote"><a class="btn primary" href="https://www.etsy.com/shop/MAPSWellness">Shop on Etsy</a><span style="color:var(--soft);font-size:14px">Instant download after purchase.</span></div>
+</div></section>
+
+<section class="band" data-view="blog"><div class="wrap">
+  <div class="kicker">The MAPS blog</div>
+  <h2>Stories from the hospital bed and the nursery</h2>
+  <p class="lede">Honest, faith-filled writing about C-sections, postpartum and the parts of motherhood nobody talks about.</p>
+  <div class="posts"><a class="post" href="blog/vbac-edition.html"><img src="img/newsletter-image-two.webp" alt="" loading="lazy"><div><small>April 21, 2026</small><h3>Your Body. Your Birth. Your Choice. The VBAC Edition</h3><p>The honest conversation about VBAC that most providers never have with you, from a mama who has been there.</p><span>Read the story →</span></div></a><a class="post" href="blog/irish-twins-no-help-no-time-to-heal.html"><img src="img/baby-care.webp" alt="" loading="lazy"><div><small>March 27, 2026</small><h3>Irish Twins &amp; Postpartum: No Help, No Time to Heal</h3><p>Two babies under one, a healing body, and no one to say &ldquo;rest, I've got the baby.&rdquo;</p><span>Read the story →</span></div></a><a class="post" href="blog/i-wanted-to-push-like-a-hebrew-woman.html"><img src="img/blog-post-one.webp" alt="" loading="lazy"><div><small>March 5, 2025</small><h3>I Wanted to Push Like a &ldquo;Hebrew Woman&rdquo;</h3><p>On C-section shame and the lie about what makes a &ldquo;real&rdquo; birth. Week 1 of a 13-week story.</p><span>Read the story →</span></div></a></div>
+</div></section>
+
+<section class="band" data-view="resources"><div class="wrap">
+  <div class="kicker">My postpartum favourites</div>
+  <h2>Mama tested. Doula approved.</h2>
+  <p class="lede">Five babies. Five C-sections. These are the products I actually used, recommend to my clients and would buy again. No fluff, no filler: just the things that made the fourth trimester feel a little less like survival mode and a little more like grace.</p>
+  <p class="disclose">As an Amazon Associate I earn from qualifying purchases. Every product here is hand-picked with your healing in mind.</p>
+  <div class="favs"><div class="favcat"><h3>Pause, rest &amp; replenish</h3><p>You cannot pour from an empty cup. Start here: hydrate, rest, repeat.</p><ul><li><a href="https://amzn.to/46NaZ8q" target="_blank" rel="sponsored noopener">Owla FreeSip Water Bottle</a></li><li><a href="https://amzn.to/3MWA89Y" target="_blank" rel="sponsored noopener">Stanley 40oz Tumbler</a></li><li><a href="https://amzn.to/4bekw9D" target="_blank" rel="sponsored noopener">Boost Water Bottle</a></li><li><a href="https://amzn.to/4lmMR2f" target="_blank" rel="sponsored noopener">Mom's Choice Bunny Sound Machine</a></li><li><a href="https://amzn.to/40W5QHu" target="_blank" rel="sponsored noopener">Hatch Sound Machine and Alarm</a></li><li><a href="https://amzn.to/40mGGlb" target="_blank" rel="sponsored noopener">Postpartum Recovery Kit</a></li></ul></div><div class="favcat"><h3>Healing with grace</h3><p>Your body just did something miraculous. Give it the tools to heal.</p><ul><li><a href="https://amzn.to/3PaIJ9w" target="_blank" rel="sponsored noopener">Pochik Sitz Bath for Toilet Seat</a></li><li><a href="https://amzn.to/46SsZhA" target="_blank" rel="sponsored noopener">Frida Mom Peri Bottle</a></li><li><a href="https://amzn.to/4uhINEA" target="_blank" rel="sponsored noopener">Frida Mom Postpartum Recovery Kit</a></li><li><a href="https://amzn.to/4bdFVQn" target="_blank" rel="sponsored noopener">Cooling Gel Seat Cushion</a></li></ul></div><div class="favcat"><h3>Breastfeeding &amp; pumping</h3><p>Exclusively pumping, nursing, or figuring it out as you go: these make it easier.</p><ul><li><a href="https://amzn.to/4s0BgIG" target="_blank" rel="sponsored noopener">Momcozy M5 Hands-Free Wearable Pump</a></li><li><a href="https://amzn.to/3OVhMqt" target="_blank" rel="sponsored noopener">Spectra S1 Plus Breast Pump</a></li><li><a href="https://amzn.to/4bdGGJd" target="_blank" rel="sponsored noopener">Momcozy Insulated Milk Cooler Bag</a></li><li><a href="https://amzn.to/3MU7BSt" target="_blank" rel="sponsored noopener">Lansinoh Breastmilk Storage Bags</a></li><li><a href="https://amzn.to/4ulBaNg" target="_blank" rel="sponsored noopener">Lansinoh Storage Bags &amp; Pads Combo</a></li><li><a href="https://amzn.to/40UVjwg" target="_blank" rel="sponsored noopener">Breastmilk Storage Bags (500 count)</a></li><li><a href="https://amzn.to/4bbbRF2" target="_blank" rel="sponsored noopener">Dr. Brown's Anti-Colic Bottles</a></li><li><a href="https://amzn.to/3MWRUtH" target="_blank" rel="sponsored noopener">Bottle Brush</a></li><li><a href="https://amzn.to/4stWJJU" target="_blank" rel="sponsored noopener">Momcozy Bottle Washer</a></li><li><a href="https://amzn.to/3OR9YGe" target="_blank" rel="sponsored noopener">Traditional Medicinals Mother's Milk Tea</a></li><li><a href="https://amzn.to/4bgR1Ej" target="_blank" rel="sponsored noopener">Earth Mama Organics Herbal Tea</a></li><li><a href="https://amzn.to/4bb4Zrb" target="_blank" rel="sponsored noopener">Bessie's Best Lactation Cookies</a></li></ul></div><div class="favcat"><h3>Nipple care</h3><p>Nobody warned me about this part. Consider this your warning, and your solution.</p><ul><li><a href="https://amzn.to/4bhweAo" target="_blank" rel="sponsored noopener">Earth Mama Organic Nipple Butter</a></li><li><a href="https://amzn.to/4sAKyes" target="_blank" rel="sponsored noopener">Lansinoh Lanolin Nipple Cream</a></li><li><a href="https://amzn.to/47yiOik" target="_blank" rel="sponsored noopener">Momcozy Plant-Based Nipple Balm</a></li></ul></div><div class="favcat"><h3>Nursing comfort</h3><p>Comfort is not a luxury. It is part of your recovery.</p><ul><li><a href="https://amzn.to/4b1IhmI" target="_blank" rel="sponsored noopener">Momcozy Pumping Bra</a></li><li><a href="https://amzn.to/3PqAnL0" target="_blank" rel="sponsored noopener">Momcozy Nursing Pillow</a></li><li><a href="https://amzn.to/4s1EV96" target="_blank" rel="sponsored noopener">Medela Hydrogel Pads</a></li><li><a href="https://amzn.to/4upuRbS" target="_blank" rel="sponsored noopener">Lansinoh Breast Therapy Packs</a></li></ul></div><div class="favcat"><h3>Newborn survival kit</h3><p>Keeping a tiny human alive while you recover is a lot. These help.</p><ul><li><a href="https://amzn.to/4b3tiZy" target="_blank" rel="sponsored noopener">Mustela Newborn Kit</a></li><li><a href="https://amzn.to/4uzM8z8" target="_blank" rel="sponsored noopener">Baby Grooming Kit</a></li></ul></div><div class="favcat"><h3>Baby sleep &amp; bassinet</h3><p>Sleep is sacred, for them and for you. Protect it.</p><ul><li><a href="https://amzn.to/40QGBGC" target="_blank" rel="sponsored noopener">Cowiewie Bedside Bassinet</a></li><li><a href="https://amzn.to/4rlg7rs" target="_blank" rel="sponsored noopener">Halo Bassinet Swivel Sleeper</a></li><li><a href="https://amzn.to/4bhmbv8" target="_blank" rel="sponsored noopener">Bassinet Fitted Sheets</a></li><li><a href="https://amzn.to/4s2IUT2" target="_blank" rel="sponsored noopener">Dream On Me Barley Bassinet</a></li><li><a href="https://amzn.to/3OY9m1r" target="_blank" rel="sponsored noopener">Bassinet Mattress</a></li><li><a href="https://amzn.to/4cDS5V4" target="_blank" rel="sponsored noopener">Happiest Baby Fitted Sheets</a></li><li><a href="https://amzn.to/3Nuh2YO" target="_blank" rel="sponsored noopener">Baby Swing</a></li></ul></div><div class="favcat"><h3>Move softly</h3><p>Small, steady movements that rebuild your strength. This is healing with intention, not a fitness programme.</p><ul><li><a href="https://amzn.to/4b22usB" target="_blank" rel="sponsored noopener">Momcozy Baby Wrap Carrier</a></li><li><a href="https://amzn.to/40ospo9" target="_blank" rel="sponsored noopener">Yoga Mat for Light Stretches</a></li><li><a href="https://amzn.to/4svk3qB" target="_blank" rel="sponsored noopener">UPPAbaby Vista V3 Stroller</a></li><li><a href="https://amzn.to/46PvhOs" target="_blank" rel="sponsored noopener">Graco GoMax Travel System</a></li></ul></div></div>
 </div></section>
 
 <section class="band ghana" data-view="ghana"><div class="wrap">
@@ -369,7 +228,8 @@ footer p,footer a{font-size:14px;color:#cfc5bb}
 <footer>
   <div class="wrap">
     <div style="max-width:340px"><a class="brand" href="#home">MAPS<small>Wellness Concierge</small></a><p style="margin-top:14px">Motherhood Advocacy &amp; Postpartum Support. Serving C-section and postpartum families in the Austin area and Ghana.</p></div>
-    <div style="display:grid;gap:6px"><b style="font-weight:500">Explore</b><a href="#services">Services</a><a href="#shop">Shop</a><a href="#ghana">Ghana</a><a href="#contact">Book a consult</a></div>
+    <div style="display:grid;gap:6px"><b style="font-weight:500">Explore</b><a href="#services">Services</a><a href="#shop">Shop</a><a href="#blog">Blog</a><a href="#resources">Favourites</a><a href="#ghana">Ghana</a><a href="#contact">Book a consult</a></div>
+    <div style="display:grid;gap:6px"><b style="font-weight:500">Follow</b><a href="https://www.instagram.com/mz_akua_">Instagram @mz_akua_</a><a href="https://www.tiktok.com/@mzakua_">TikTok @mzakua_</a><a href="https://whatsapp.com/channel/0029VbCJI32B4hdRj38OeY47">WhatsApp channel</a><a href="https://www.etsy.com/shop/MAPSWellness">Etsy shop</a><a href="https://mzakua.gumroad.com/">Gumroad</a></div>
     <div style="display:grid;gap:6px"><b style="font-weight:500">Contact</b><a href="https://wa.me/15512146908">WhatsApp +1 (551) 214-6908</a><p>info@mapswellness.com</p><p>Leander, Texas</p></div>
   </div>
   <p class="fine">MAPS Wellness Concierge provides non-medical doula and newborn care support and does not replace care from your doctor or midwife. In an emergency, call 911. © 2026 MAPS Wellness Concierge.</p>
@@ -400,15 +260,16 @@ const services=[
 document.getElementById('cards').innerHTML=services.map(s=>`<article class="card"><div class="ico">${ico[s[0]]}</div><h3>${s[1]}</h3><p style="color:var(--soft);font-size:15px">${s[2]}</p><ul>${s[3].map(i=>`<li>${i}</li>`).join('')}</ul><a class="more" href="${s[4]}">${s[5]} →</a></article>`).join('');
 
 const prods=[
- ['However Baby Comes','60 tips for first-time moms, from pregnancy to your first six weeks. C-section prep included. Printable + fillable.','#dde7e4'],
- ['C-Section Birth Plan','Advocate for yourself in the OR with a plan your care team can read in a minute.','#f4dcdb'],
- ['The First 72 Hours','Hour-by-hour guide from recovery room to discharge day, with a journal page.','#dde7e4'],
- ['12-Week Recovery Planner','Track healing, meds, meals and milestones week by week.','#f2e6d4'],
- ['Faith & Fear Journal','Scripture and prompts for processing fear, shame and faith.','#f4dcdb'],
- ['Postpartum Mental Health Journal','Daily mood check-ins and the warning signs to watch for.','#dde7e4'],
- ['Natural Body Reset','Gentle, doula-guided recovery habits for after surgery.','#f2e6d4']
+ ['c-section-birth-plan','C-Section Birth Plan','Be your own voice in the OR: documented, clear and completely yours.'],
+ ['c-section-hospital-bag','C-Section Hospital Bag Checklist','Everything you actually need to pack, and nothing that wastes precious space.'],
+ ['first-72-hours-guide','The First 72 Hours Survival Guide','Hour-by-hour guidance for the most overwhelming days of your recovery.'],
+ ['home-recovery-setup-planner','Home Recovery Setup Planner','Set your home up before surgery, because after surgery every movement has a cost.'],
+ ['c-section-self-care-planner','C-Section Self Care Planner','A week-by-week plan for the first six weeks, from survival mode to gentle rebuilding.'],
+ ['faith-and-fear','Faith &amp; Fear Journal','For the mama trusting God and terrified at the same time. Scripture prompts and a prayer for the OR.'],
+ ['postpartum-mental-health','Postpartum Mental Health Check-In','A private daily space to track how you are really feeling, not how you are supposed to feel.'],
+ ['the-maps-recovery-bundle','The MAPS Recovery Bundle','Hospital bag, first 72 hours, Faith &amp; Fear Journal and the Recovery Roadmap ebook in one collection.']
 ];
-document.getElementById('shopgrid').innerHTML=prods.map(p=>`<article class="prod"><div class="cover" style="background:${p[2]}">${p[0]}</div><div class="body">${p[1]}</div></article>`).join('');
+document.getElementById('shopgrid').innerHTML=prods.map(p=>`<article class="prod"><img class="cover" src="img/${p[0]}.webp" alt="${p[1]} cover" loading="lazy"><div class="body"><h3>${p[1]}</h3><p>${p[2]}</p></div></article>`).join('');
 
 const faqs=[
  ['What does a postpartum doula do?','A postpartum doula supports your recovery and your family after birth: rest, feeding, newborn care, emotional support, light household help and knowing when to call your provider. It is non-medical support.'],
@@ -422,7 +283,7 @@ document.getElementById('faqlist').innerHTML=faqs.map(f=>`<details><summary>${f[
 const opts=['C-section / postpartum doula','Newborn care','Overnight help','Ghana services','Digital products'];
 document.getElementById('chips').innerHTML=opts.map((o,i)=>`<label><input type="checkbox" value="${o}" id="c${i}">${o}</label>`).join('');
 
-const views=['home','services','ebook','shop','ghana','about','contact'];
+const views=['home','services','ebook','shop','blog','resources','ghana','about','contact'];
 const menu=document.getElementById('menu'),mbtn=document.getElementById('menubtn');
 const closeMenu=()=>{menu.hidden=true;mbtn.setAttribute('aria-expanded','false');document.body.style.overflow=''};
 mbtn.addEventListener('click',()=>{menu.hidden=false;mbtn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';menu.querySelector('nav a').focus()});
