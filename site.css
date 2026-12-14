@@ -227,3 +227,5 @@ footer p,footer a{font-size:14px;color:#cfc5bb}
 .more-posts b{font:600 21px/1.2 'Cormorant Garamond',serif}
 
 .brand{display:flex;align-items:center;gap:10px}.brand img{height:44px;width:auto;flex:none}
+
+.brand{display:inline-block;position:relative;padding-left:54px}.brand img{position:absolute;left:0;top:50%;transform:translateY(-50%);height:44px;width:auto}
